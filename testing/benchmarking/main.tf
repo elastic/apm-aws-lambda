@@ -3,11 +3,11 @@ terraform {
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = "~> 5.18.1"
+      version = "5.18.1"
     }
     null = {
       source  = "hashicorp/null"
-      version = ">=3.1.1"
+      version = "3.1.1"
     }
     ec = {
       source  = "elastic/ec"
