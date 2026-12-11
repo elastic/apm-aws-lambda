@@ -49,6 +49,7 @@ jobs:
       # terraform-bin under TERRAFORM_CLI_PATH; fall back to the wrapper's location
       # only if that var isn't set.
       - name: Verify terraform binary checksum
+        id: verify_terraform
         run: |
           EXPECTED_SHA256="e7af00f67f9f4bb703a42a6ace3d1678ff13143a8c727a15f68c65d51a76285b"
           if [ -n "${TERRAFORM_CLI_PATH:-}" ] && [ -f "${TERRAFORM_CLI_PATH}/terraform-bin" ]; then
@@ -87,7 +88,7 @@ jobs:
           secrets: |-
             EC_API_KEY:elastic-observability-ci/elastic-cloud-observability-team-pro-api-key
 
-      - if: always()
+      - if: ${{ always() && steps.verify_terraform.outcome == 'success' }}
         name: Tear down
         run: make smoketest/cleanup
 
